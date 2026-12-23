@@ -112,25 +112,36 @@ function spool(x, y, c, d) {
   R('#f4f0e2', x + 1, y + 1, 3, 28); R('#f4f0e2', x + 24, y + 1, 3, 28); R('#cfc6b4', x + 1, y + 23, 3, 6); R('#cfc6b4', x + 24, y + 23, 3, 6);
   R(c, x + 5, y + 4, 18, 22); for (let i = 0; i < 6; i++) R(d, x + 7 + i * 3, y + 4, 1, 22);
 }
-function cat(x, y, up, col, deep = 0) { // x = centre, y = bottom
+function cat(x, y, up, col, o = {}) { // x = centre, y = bottom. o: deep, derpy, tabby
   x = Math.round(x) - 10; y = Math.round(y) - 26;
-  const K = '#1c1721', L = '#3a3142', p = (c, a, b, w, h) => R(c, x + a, y + b, w, h);
-  p(K, 4, 3, 3, 5); p(K, 13, 3, 3, 5); p(K, 3, 5, 5, 3); p(K, 12, 5, 5, 3); p('#f08fa0', 5, 5, 1, 2); p('#f08fa0', 14, 5, 1, 2);
-  p(K, 3, 7, 14, 8); p(K, 4, 15, 12, 11); p(K, 3, 18, 14, 8 + deep); p(L, 5, 7, 10, 1);
-  if (up) { p('#ffd35c', 5, 10, 3, 1); p('#ffd35c', 12, 10, 3, 1); p('#ffd35c', 5, 11, 1, 1); p('#ffd35c', 7, 11, 1, 1); p('#ffd35c', 12, 11, 1, 1); p('#ffd35c', 14, 11, 1, 1); p('#f08fa0', 9, 13, 2, 2); }
-  else { p('#ffd35c', 5, 9, 3, 3); p('#ffd35c', 12, 9, 3, 3); p(K, 6, 9, 1, 3); p(K, 13, 9, 1, 3); }
-  p('#f08fa0', 9, 12, 2, 1); p(col, 5, 15, 10, 2); p('#ffd35c', 9, 16, 2, 2);
-  if (up) for (const r of [0, 1]) { const q = (c, a, b, w, h) => p(c, r ? 20 - a - w : a, b, w, h); q(K, 0, 15, 5, 4); q(K, -3, 12, 4, 5); q(K, -4, 3, 3, 11); q(K, -5, -2, 5, 6); q('#f08fa0', -4, 0, 3, 2); q('#f08fa0', -4, -1, 1, 1); q('#f08fa0', -2, -1, 1, 1); }
-  else { p(L, 6, 20, 3, 6); p(L, 11, 20, 3, 6); }
+  const tb = o.tabby, K = tb ? '#b08c66' : '#1c1721', L = tb ? '#d9bd96' : '#3a3142', E = tb ? '#8fd14f' : '#ffd35c', D = '#1c1721', N = '#f08fa0';
+  const p = (c, a, b, w, h) => R(c, x + a, y + b, w, h);
+  p(K, 4, 3, 3, 5); p(K, 13, 3, 3, 5); p(K, 3, 5, 5, 3); p(K, 12, 5, 5, 3); p(N, 5, 5, 1, 2); p(N, 14, 5, 1, 2);
+  p(K, 3, 7, 14, 8); p(K, 4, 15, 12, 11); p(K, 3, 18, 14, 8 + (o.deep || 0)); if (!tb) p(L, 5, 7, 10, 1);
+  if (tb) {
+    const S2 = '#63492f';
+    p(S2, 7, 6, 1, 3); p(S2, 12, 6, 1, 3); p(S2, 9, 7, 2, 2);                 // forehead M
+    p(S2, 3, 10, 1, 1); p(S2, 3, 12, 2, 1); p(S2, 16, 10, 1, 1); p(S2, 15, 12, 2, 1);
+    for (const b of [18, 21, 24]) { p(S2, 3, b, 3, 1); p(S2, 14, b, 3, 1); }
+    p(L, 7, 12, 6, 3); p(L, 7, 17, 6, 9);
+  }
+  if (o.derpy) { // big wonky eyes, tongue out
+    p('#fff8e7', 4, 8, 5, 5); p('#fff8e7', 11, 8, 5, 5); p(D, 5, 9, 2, 2); p(D, 13, 10, 2, 2);
+    p(N, 9, 12, 2, 1); p('#e8505b', 9, 14, 3, 1); p('#ff8fa3', 9, 15, 3, 4); p('#e8505b', 10, 15, 1, 3);
+    p(col, 4, 15, 5, 2); p(col, 12, 15, 4, 2);
+  } else {
+    if (up) for (const a of [5, 12]) { p(tb ? D : E, a, 10, 3, 1); p(tb ? D : E, a, 11, 1, 1); p(tb ? D : E, a + 2, 11, 1, 1); }
+    else { p(E, 5, 9, 3, 3); p(E, 12, 9, 3, 3); p(D, 6, 9, 1, 3); p(D, 13, 9, 1, 3); }
+    p(N, 9, 12, 2, 1); if (up) p(N, 9, 13, 2, 1);
+    p(col, 5, 15, 10, 2); p('#ffd35c', 9, 16, 2, 2);
+  }
+  if (up) for (const r of [0, 1]) { const q = (c, a, b, w, h) => p(c, r ? 20 - a - w : a, b, w, h); q(K, 0, 16, 5, 4); q(K, -2, 13, 3, 6); q(K, -3, 9, 4, 5); q(N, -2, 11, 2, 2); q(N, -2, 10, 1, 1); if (tb) q('#63492f', -2, 15, 3, 1); }
+  else { p(tb ? '#63492f' : L, 6, 22, 3, 4); p(tb ? '#63492f' : L, 11, 22, 3, 4); if (tb) { p(L, 6, 24, 3, 2); p(L, 11, 24, 3, 2); } }
 }
-function cats(cam) {
+function hillCat(cam) {
   if (catY <= 0) return;
-  const cols = ['#e8505b', '#3f8fd2', '#ffb3c1'];
-  [.5, .7, .89].forEach((f, i) => {
-    const x = Math.round(W * f), h = 24 + Math.sin((x + cam * .5) / 90 * 6.283) * 11;
-    const e = Math.max(0, Math.min(1, catY * 1.4 - i * .2)), hop = cheer > 0 ? Math.abs(Math.sin(cheer * 11 + i)) * 4 : 0;
-    cat(x, GY - h + 4 + (1 - e) * 36 - hop, cheer > 0, cols[i], 16);
-  });
+  const x = Math.round(W * .68), h = 24 + Math.sin((x + cam * .5) / 90 * 6.283) * 11, hop = cheer > 0 ? Math.abs(Math.sin(cheer * 11)) * 4 : 0;
+  cat(x, GY - h + 4 + (1 - catY) * 36 - hop, cheer > 0, '#e8505b', { deep: 16, derpy: wins % 2 === 0 });
 }
 function cloud(x, y) { R('#e9fbf4', x, y + 5, 34, 6); R('#e9fbf4', x + 6, y + 1, 14, 6); R('#e9fbf4', x + 17, y + 3, 11, 4); }
 function world(cam) {
@@ -138,7 +149,7 @@ function world(cam) {
   const cs = W + 60;
   for (let i = 0; i < 4; i++) { let x = (i * 83 + 20 - cam * .12) % cs; if (x < 0) x += cs; cloud(Math.round(x - 45), Math.round(GY * (.2 + (i * 37 % 40) / 100))); }
   for (const [f, col, base, amp, per] of [[.25, '#79b9a0', 46, 16, 140], [.5, '#4f9583', 24, 11, 90]]) {
-    if (f === .5) cats(cam);
+    if (f === .5) hillCat(cam);
     g.fillStyle = col;
     for (let x = 0; x < W; x += 3) { const h = Math.round((base + Math.sin((x + Math.floor(cam * f / 3) * 3) / per * 6.283) * amp) / 3) * 3; g.fillRect(x, GY - h, 3, h); }
   }
@@ -167,7 +178,7 @@ const sfx = {
 };
 
 /* ---------- game ---------- */
-let st = 'start', t = 0, cam = 0, P, blocks, bars, count, bits = [], opened = false, btn = null, groups = [], catY = 0, catT = 0, cheer = 0;
+let st = 'start', t = 0, cam = 0, P, blocks, bars, count, bits = [], opened = false, btn = null, groups = [], catY = 0, catT = 0, cheer = 0, wins = 0;
 const GRAV = 640, JUMP = 256, HH = 40;
 const px = () => Math.round(Math.min(W * .26, 90));
 // Each jump: stack heights left to right, then the space before the next one.
@@ -190,7 +201,7 @@ function build() {
   });
   LENGTH = x + 150;
 }
-function begin() { build(); P = { x: 0, y: 0, v: 0, on: true, inv: 0, buf: 0, coy: 0 }; cam = 0; count = 0; bits = []; opened = false; btn = null; catY = catT = cheer = 0; st = 'run'; t = 0; }
+function begin() { build(); P = { x: 0, y: 0, v: 0, on: true, inv: 0, buf: 0, coy: 0 }; cam = 0; count = 0; bits = []; opened = false; btn = null; catY = catT = cheer = wins = 0; st = 'run'; t = 0; }
 function press(x, y) {
   audio();
   if (st === 'start') { sfx.start(); begin(); }
@@ -224,8 +235,8 @@ function step(d) {
         }
       }
     }
-    // cleared a jump: cats pop up, then throw their paws up when she lands
-    if (!P.on) for (const q of groups) if (!q.done && P.x - 7 > q.end) { q.done = true; if (q.ok) { P.win = true; catT = 1.5; } }
+    // cleared a jump: the cat pops up, then throws its paws up when she lands (derpy every other time)
+    if (!P.on) for (const q of groups) if (!q.done && P.x - 7 > q.end) { q.done = true; if (q.ok) { if (!P.win) wins++; P.win = true; catT = 1.5; } }
     if (P.win && P.v <= 0 && P.y <= floor) { P.win = false; cheer = .9; catT = 1; sfx.meow(); }
     catT -= d; cheer = Math.max(0, cheer - d); catY = Math.max(0, Math.min(1, catY + (catT > 0 ? 6 : -4) * d));
     if (P.v <= 0 && P.y <= floor) { P.y = floor; P.v = 0; P.on = true; } else P.on = false;
@@ -280,7 +291,7 @@ function draw() {
       [['#e8505b', '#b93649'], ['#3f8fd2', '#2c69a3'], ['#58b56b', '#3b8a50']].forEach((c, i) => spool(sx + i * 35, y0 + bob(i), c[0], c[1]));
       const hh = land ? 46 : Math.max(40, Math.min(84, H - y0 - 100)), hy = land ? y0 + 48 : y0 + 42 + hh;
       drawHer(Math.floor(t / .4) % 2 ? 'wave' : 'normal', land ? cx + 62 : cx, hy, hh);
-      if (!land) { const u = Math.floor(t / .4) % 2; cat(cx - 58, hy, u, '#e8505b'); cat(cx + 58, hy, !u, '#3f8fd2'); }
+      if (!land) { const u = Math.floor(t / .4) % 2; cat(cx - 58, hy, u, '#3f8fd2', { tabby: true }); cat(cx + 58, hy, !u, '#e8505b'); }
       const l = count + ' chocolate bars collected!', ly = land ? y0 + 58 : hy + 12;
       text(l, cx, ly, 1);
       if (t > 4) btn = button('play again', Math.min(ly + 18, H - 26));
@@ -296,7 +307,7 @@ function frame(n) {
 }
 requestAnimationFrame(frame);
 // used for automated checks
-window.__game = { step, draw, press, get s() { return { st, t, count, total: bars && bars.length, P, blocks, groups, cheer, LENGTH }; } };
+window.__game = { step, draw, press, get s() { return { st, t, count, total: bars && bars.length, P, blocks, groups, cheer, wins, LENGTH }; } };
 })();
 </script>
 </body>
